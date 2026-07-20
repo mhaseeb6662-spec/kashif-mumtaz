@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  scrollbar-color: #2a2a2e #0a0a0b;
+}
+
+::selection {
+  background: #c81e3a;
+  color: #f5f3ee;
+}
+
+html {
+  scroll-padding-top: 88px;
+}
+
+body {
+  background-color: #0a0a0b;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("/images/noise.svg");
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 999;
+  mix-blend-mode: overlay;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2e;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c81e3a;
+}
+
+@layer utilities {
+  .container-press {
+    @apply mx-auto w-full max-w-[1240px] px-6 md:px-10;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-widest2 text-wire;
+  }
+
+  .hairline {
+    @apply border-t border-ink-500/80;
+  }
+
+  .glass {
+    @apply bg-ink-800/60 backdrop-blur-xl border border-white/[0.06];
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 0.35s ease;
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html { direction: rtl; scroll-behavior: smooth; }
+body { font-family: Arial, "Noto Nastaliq Urdu", sans-serif; }
+input, textarea { direction: rtl; text-align: right; }
